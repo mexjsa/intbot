@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CONASAMA | Chatbot de Intervención</title>
+    <meta name="description" content="Sistema de intervención temprana y levantamiento de bienestar para jóvenes, diseñado por la CONASAMA.">
+    
+    <!-- Fuentes Modernas y Altamente Legibles -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Estilos de Alta Legibilidad -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- SDK de Supabase por CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+    <div id="app">
+        <!-- Fondos suaves de alta calidad visual -->
+        <div class="bg-gradient"></div>
+        <div class="bg-orb orb-1"></div>
+        <div class="bg-orb orb-2"></div>
+
+        <main class="chat-container">
+            <!-- Encabezado Clínico y de Control -->
+            <header class="chat-header">
+                <div class="brand">
+                    <div class="logo-container">
+                        <div class="logo-fallback">C</div>
+                    </div>
+                    <div class="brand-info">
+                        <h1>Intervención CONASAMA</h1>
+                        <span class="status"><span class="pulse"></span> Brigada Activa</span>
+                    </div>
+                </div>
+                <div class="progress-wrapper">
+                    <div class="progress-bar" id="progress-bar" style="width: 0%"></div>
+                </div>
+            </header>
+
+            <!-- Área de Conversación -->
+            <section id="chat-messages" class="chat-messages">
+                <!-- Los mensajes se inyectarán dinámicamente mediante app.js -->
+            </section>
+
+            <!-- Área de Respuestas e Interacción -->
+            <footer class="chat-input-area">
+                <!-- Contenedor para botones de opción múltiple (Sí/No, Rango de edades, etc.) -->
+                <div id="options-container" class="options-container"></div>
+                
+                <!-- Entrada de Texto Manual (Oculta o visible según el estado de la conversación) -->
+                <div class="input-fallback" id="input-fallback" style="display: none;">
+                    <input type="text" id="user-input" placeholder="Escribe tu respuesta aquí..." autocomplete="off">
+                    <button id="send-btn" class="send-btn" aria-label="Enviar">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="m22 2-7 20-4-9-9-4Z" />
+                            <path d="M22 2 11 13" />
+                        </svg>
+                    </button>
+                </div>
+            </footer>
+        </main>
+
+        <!-- Modal de Emergencia - Línea de la Vida (Ruta crítica de redirección clínica) -->
+        <div id="emergency-modal" class="modal">
+            <div class="modal-content glass">
+                <div class="alert-icon">⚠️</div>
+                <h2>Línea de la Vida</h2>
+                <p>Si te encuentras en crisis o necesitas hablar con un especialista de inmediato, por favor comunícate:</p>
+                <a href="tel:8009112000" class="btn btn-emergency">Llamar al 800 911 2000</a>
+                <p class="subtext">Atención nacional gratuita, confidencial y personalizada las 24 horas del día.</p>
+                <button class="btn btn-close" id="close-modal-btn">Entendido</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Carga del Motor Conversacional de Estados -->
+    <script type="module" src="app.js"></script>
+</body>
+
+</html>
