@@ -101,12 +101,12 @@ const DICOT_QUESTIONS = [
 
 // Opciones de respuesta para el Índice de Bienestar OMS-5
 const OMS5_OPTIONS = [
-    { text: "Todo el tiempo (5)", value: 5 },
-    { text: "La mayor parte del tiempo (4)", value: 4 },
-    { text: "Más de la mitad del tiempo (3)", value: 3 },
-    { text: "Menos de la mitad del tiempo (2)", value: 2 },
-    { text: "De vez en cuando (1)", value: 1 },
-    { text: "Nunca (0)", value: 0 }
+    { text: "Todo el tiempo", value: 5 },
+    { text: "La mayor parte del tiempo", value: 4 },
+    { text: "Más de la mitad del tiempo", value: 3 },
+    { text: "Menos de la mitad del tiempo", value: 2 },
+    { text: "De vez en cuando", value: 1 },
+    { text: "Nunca", value: 0 }
 ];
 
 // Opciones para las preguntas dicotómicas
@@ -119,7 +119,7 @@ const DICOT_OPTIONS = [
 const FLOW = {
     WELCOME: {
         messages: [
-            "¡Hola! 👋 Soy el asistente conversacional de CONASAMA para las brigadas de intervención.",
+            "¡Hola! 👋 Soy el asistente conversacional de CONASAMA para el Seguimiento de la estrategia el ABC de las Emociones.",
             "Este es un espacio de escucha seguro, confidencial y voluntario.",
             "Para comenzar, por favor lee y acepta nuestro Aviso de Privacidad. ¿Estás de acuerdo?"
         ],
@@ -243,18 +243,17 @@ const FLOW = {
     },
     EMERGENCY_CONTACT: {
         messages: [
-            "A veces, si detecto que estás pasando por una situación sumamente difícil, mi prioridad es tu bienestar.",
-            "¿Podrías compartirme un teléfono o correo electrónico de contacto para emergencias? (Es totalmente voluntario)."
+            "¿Podrías compartirme un teléfono o correo electrónico de contacto? (Es totalmente voluntario)."
         ],
         options: [
-            { text: "Escribir contacto de emergencia", action: () => showInputFallback(val => { userData.emergencyContact = val; startPhase('OMS5'); }) },
+            { text: "Escribir datos de contacto", action: () => showInputFallback(val => { userData.emergencyContact = val; startPhase('OMS5'); }) },
             { text: "Saltar este paso por ahora", nextPhase: 'OMS5' }
         ]
     },
     OMS5: {
         messages: [
             "Durante las últimas dos semanas:",
-            "Por favor, selecciona la respuesta que mejor describa cómo te has sentido. Un valor más alto representa mayor nivel de bienestar general."
+            "Por favor, selecciona la respuesta que mejor describa cómo te has sentido."
         ],
         questions: OMS5_QUESTIONS,
         options: OMS5_OPTIONS,
@@ -263,7 +262,7 @@ const FLOW = {
     DICOT: {
         messages: [
             "¡Muchas gracias por compartirme esto!",
-            "Para finalizar la evaluación de brigada, por favor responde Sí o No a las siguientes preguntas:"
+            "Para finalizar la Encuesta del ABC de las emociones, por favor responde Sí o No a las siguientes preguntas:"
         ],
         questions: DICOT_QUESTIONS,
         options: DICOT_OPTIONS,
@@ -629,7 +628,7 @@ async function calculateFinalResults() {
 
     // ✅ CASO ÓPTIMO: Buen nivel de Bienestar
     await botSpeak([
-        "¡Excelente, hemos terminado de recopilar tu información para la brigada escolar!",
+        "¡Excelente, hemos terminado de recopilar tu información para la Encuesta del ABC de las emociones!",
         "Tus respuestas indican que actualmente cuentas con un buen nivel de bienestar emocional. ¡Eso es maravilloso! Sigue cuidando de ti y realizando actividades que te apasionen.",
         "Te comparto la Guía Oficial de Autocuidado para la Salud Mental de la Secretaría de Salud para que la tengas de consulta.",
         "¡Muchas gracias por participar con nosotros hoy!"
