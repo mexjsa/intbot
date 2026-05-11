@@ -329,6 +329,22 @@ function renderOptions(options, onSelect) {
             gridDiv.appendChild(btn);
         });
         optionsContainer.appendChild(gridDiv);
+    } else if (options.length > 4) {
+        // Para listas largas (estados, colonias, rangos): usaremos grid de 2 columnas con scrollable container
+        const gridDiv = document.createElement('div');
+        gridDiv.className = 'grid-scroll-options';
+        options.forEach(opt => {
+            const btn = document.createElement('button');
+            btn.className = 'btn-option';
+            btn.innerText = opt.text;
+            btn.onclick = () => {
+                optionsContainer.innerHTML = '';
+                addMessage(opt.text, 'user');
+                onSelect(opt);
+            };
+            gridDiv.appendChild(btn);
+        });
+        optionsContainer.appendChild(gridDiv);
     } else {
         options.forEach(opt => {
             const btn = document.createElement('button');

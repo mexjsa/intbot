@@ -183,6 +183,20 @@ body {
     gap: 8px;
     width: 100%;
     align-items: center; /* Centrar botones como en el diseño de referencia */
+    max-height: 250px; /* Limita la altura máxima de las opciones para no ocultar la conversación */
+    overflow-y: auto; /* Permite scroll vertical para listas largas de estados o colonias */
+    padding: 4px 8px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(44, 94, 82, 0.35) transparent;
+}
+
+.options-container::-webkit-scrollbar {
+    width: 5px;
+}
+
+.options-container::-webkit-scrollbar-thumb {
+    background-color: rgba(44, 94, 82, 0.35);
+    border-radius: 10px;
 }
 
 /* Botones de Opción de Estilo Píldora Centrada */
@@ -229,6 +243,20 @@ body {
 .grid-options .btn-option {
     width: 100%;
     max-width: 100%;
+}
+
+/* Grid de múltiples opciones para listas de selección largas (ej. estados, colonias o rangos) */
+.grid-scroll-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    width: 100%;
+}
+
+.grid-scroll-options .btn-option {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
 }
 
 /* Entrada de Texto Manual */
