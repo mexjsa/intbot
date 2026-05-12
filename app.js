@@ -80,13 +80,14 @@ let userData = {
 
 let currentPhase = 'WELCOME';
 let currentQuestionIndex = 0;
+let cpErrorCount = 0;
 
 // Definición de Cuestionarios
 const OMS5_QUESTIONS = [
     "1. ¿Qué tan seguido te has sentido alegre y de buen humor?",
     "2. ¿Qué tan seguido te has sentido tranquilo/a y relajado/a?",
-    "3. ¿Qué tan seguido te has sentido activo/a y enérgico/a?",
-    "4. ¿Qué tan seguido te has despertado fresco/a y descansado/a?",
+    "3. ¿Qué tan seguido te has sentido activo/a y con energía?",
+    "4. ¿Qué tan seguido te has despertado sintiéndote bien descansado/a?",
     "5. ¿Qué tan seguido has sentido que tu vida cotidiana está llena de cosas que te interesan?"
 ];
 
@@ -119,7 +120,7 @@ const DICOT_OPTIONS = [
 const FLOW = {
     WELCOME: {
         messages: [
-            "¡Hola! 👋 Soy el asistente conversacional de CONASAMA para el Seguimiento de la estrategia el ABC de las Emociones.",
+            "¡Hola! 👋 Soy el asistente de CONASAMA para el Seguimiento de la estrategia el ABC de las Emociones.",
             "Este es un espacio de escucha seguro, confidencial y voluntario.",
             "Para comenzar, por favor lee y acepta nuestro Aviso de Privacidad. ¿Estás de acuerdo?"
         ],
@@ -175,6 +176,7 @@ const FLOW = {
         onInput: async (val) => {
             const data = await resolveCP(val);
             if (data) {
+                cpErrorCount = 0;
                 userData.codigo_postal = val;
                 userData.estado = data.estado;
                 userData.municipio = data.municipio;
@@ -182,8 +184,18 @@ const FLOW = {
                 userData.coords = data.coords || null;
                 startPhase('CONFIRM_CP');
             } else {
-                addMessage("Ese código postal no parece válido o no fue encontrado. Por favor, revísalo e intenta de nuevo 😊", 'bot');
-                showInputFallback(FLOW.INPUT_CP.onInput);
+                cpErrorCount++;
+                if (cpErrorCount >= 3) {
+                    cpErrorCount = 0;
+                    addMessage("Vemos que ha habido problemas para encontrar tu código postal 😥. ¿Prefieres seleccionar tu estado de la República para continuar?", 'bot');
+                    renderOptions([
+                        { text: "Sí, elegir mi estado", nextPhase: 'INPUT_STATE' },
+                        { text: "Intentar código postal de nuevo", nextPhase: 'INPUT_CP' }
+                    ], handleOptionSelect);
+                } else {
+                    addMessage("Ese código postal no parece válido o no fue encontrado. Por favor, revísalo e intenta de nuevo 😊", 'bot');
+                    showInputFallback(FLOW.INPUT_CP.onInput);
+                }
             }
         }
     },
@@ -238,12 +250,20 @@ const FLOW = {
         onSelect: (opt) => {
             userData.estado = opt.value;
             userData.tipo_ubicacion = 'estado';
+            startPhase('INPUT_MUNICIPIO');
+        }
+    },
+    INPUT_MUNICIPIO: {
+        messages: ["¿Cuál es tu municipio o alcaldía?"],
+        input: true,
+        onInput: (val) => {
+            userData.municipio = val;
             startPhase('EMERGENCY_CONTACT');
         }
     },
     EMERGENCY_CONTACT: {
         messages: [
-            "¿Podrías compartirme un teléfono o correo electrónico de contacto? (Es totalmente voluntario)."
+            "¿Podrías compartirme un teléfono o correo electrónico de contacto? Se utilizará exclusivamente para hacerte llegar información relevante sobre bienestar emocional y herramientas de apoyo (es totalmente voluntario y confidencial)."
         ],
         options: [
             { text: "Escribir datos de contacto", action: () => showInputFallback(val => { userData.emergencyContact = val; startPhase('OMS5'); }) },
@@ -252,7 +272,7 @@ const FLOW = {
     },
     OMS5: {
         messages: [
-            "Durante las últimas dos semanas:",
+            "Para conocerte mejor, queremos hacerte 5 preguntas sobre cómo te has sentido durante las últimas dos semanas.",
             "Por favor, selecciona la respuesta que mejor describa cómo te has sentido."
         ],
         questions: OMS5_QUESTIONS,
@@ -614,8 +634,8 @@ async function calculateFinalResults() {
     if (hasLowScore || hasExtremes) {
         await botSpeak([
             `¡Muchísimas gracias por tu total sinceridad, ${userData.name}!`,
-            "A través de tus respuestas, detecto que tu nivel de bienestar emocional actual es bajo y que podrías estar pasando por un momento abrumador o difícil.",
-            "Queremos acompañarte. Te sugerimos ponerte en contacto de forma gratuita y confidencial con los especialistas de la Línea de la Vida para recibir orientación personalizada. Son sumamente amables.",
+            "A través de tus respuestas, detectamos algunas señales de que tu bienestar emocional podría estar requiriendo mayor atención en este momento.",
+            "Queremos acompañarte. Te sugerimos ponerte en contacto de forma gratuita y confidencial con los especialistas de la Línea de la Vida para recibir orientación personalizada, quienes pueden escucharte a toda hora.",
             "¿Te gustaría que te comuniquemos con ellos en este momento?"
         ]);
         

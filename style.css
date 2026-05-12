@@ -85,6 +85,8 @@ body {
 .chat-messages {
     flex: 1;
     overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
     padding: 20px 24px;
     display: flex;
     flex-direction: column;
@@ -185,6 +187,8 @@ body {
     align-items: center; /* Centrar botones como en el diseño de referencia */
     max-height: 250px; /* Limita la altura máxima de las opciones para no ocultar la conversación */
     overflow-y: auto; /* Permite scroll vertical para listas largas de estados o colonias */
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
     padding: 4px 8px;
     scrollbar-width: thin;
     scrollbar-color: rgba(44, 94, 82, 0.35) transparent;
