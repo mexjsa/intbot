@@ -626,12 +626,15 @@ async function calculateFinalResults() {
         return;
     }
 
-    // ⚠️ ALERTA DE RIESGO: Bajo Bienestar OMS-5
-    // El criterio es: Suma < 13 (oms5Score < 13) O responder 0 o 1 (Nunca o De vez en cuando) en cualquiera de las afirmaciones.
-    const hasLowScore = userData.oms5Score < 13;
-    const hasExtremes = userData.oms5Answers.some(ans => ans <= 1);
+    // ⚠️ EVALUACIÓN DE BIENESTAR OMS-5 (Según reglas de CONASAMA)
+    // El criterio para bajo bienestar (Cribado Positivo) es:
+    // 1. Sumen 13 o menos (userData.oms5Score <= 13)
+    // 2. O que sumen más de 13 pero tengan un 0 (Nunca) en cualquiera de las afirmaciones (userData.oms5Answers.includes(0))
+    const sumLessThanOrEqual13 = userData.oms5Score <= 13;
+    const hasZeroAnswer = userData.oms5Answers.includes(0);
+    const hasLowWellBeing = sumLessThanOrEqual13 || hasZeroAnswer;
     
-    if (hasLowScore || hasExtremes) {
+    if (hasLowWellBeing) {
         await botSpeak([
             `¡Muchísimas gracias por tu total sinceridad, ${userData.name}!`,
             "A través de tus respuestas, detectamos algunas señales de que tu bienestar emocional podría estar requiriendo mayor atención en este momento.",
